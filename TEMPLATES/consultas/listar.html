@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Lista de Consultas Médicas</h2>
+<a href="/consultas/registrar" class="btn btn-primary mb-3">➕ Nueva consulta</a>
+<a href="/consultas/filtrar" class="btn btn-outline-info mb-3">📅 Filtrar por fecha</a>
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th><th>Fecha</th><th>Paciente</th><th>Médico</th><th>Diagnóstico</th><th>Tratamiento</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in consultas %}
+        <tr>
+            <td>{{ c.id_consulta }}</td>
+            <td>{{ c.fecha.strftime('%Y-%m-%d') }}</td>
+            <td>{{ c.paciente.nombre }}</td>
+            <td>{{ c.medico.nombre }}</td>
+            <td>{{ c.diagnostico }}</td>
+            <td>{{ c.tratamiento or '-' }}</td>
+            <td>
+                <a href="/consultas/editar/{{ c.id_consulta }}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="/consultas/eliminar/{{ c.id_consulta }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar consulta?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Editar Consulta Médica</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" name="fecha" class="form-control" value="{{ consulta.fecha.strftime('%Y-%m-%d') }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Diagnóstico *</label>
+        <textarea name="diagnostico" class="form-control" rows="2" required>{{ consulta.diagnostico }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Tratamiento</label>
+        <textarea name="tratamiento" class="form-control" rows="2">{{ consulta.tratamiento or '' }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Médico *</label>
+        <select name="id_medico" class="form-select" required>
+            {% for m in medicos %}
+                <option value="{{ m.id_medico }}" {% if m.id_medico == consulta.id_medico %}selected{% endif %}>{{ m.nombre }} ({{ m.especialidad }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Paciente *</label>
+        <select name="id_paciente" class="form-select" required>
+            {% for p in pacientes %}
+                <option value="{{ p.id_paciente }}" {% if p.id_paciente == consulta.id_paciente %}selected{% endif %}>{{ p.nombre }} (edad: {{ p.edad or '?' }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a href="/consultas" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

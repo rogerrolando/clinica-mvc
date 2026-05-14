@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Sistema de Gestión de Clínica Médica</h1>
+        <p class="col-md-8 fs-4">Administre médicos, pacientes y consulte las atenciones realizadas.</p>
+        <hr class="my-4">
+        <p>Utilice el menú superior para registrar, listar, editar o eliminar registros.  
+           <strong>Extra implementado:</strong> Filtro de consultas por rango de fechas.</p>
+        <div class="d-flex gap-2">
+            <a href="/medicos" class="btn btn-primary btn-lg">👨‍⚕️ Médicos</a>
+            <a href="/pacientes" class="btn btn-success btn-lg">👤 Pacientes</a>
+            <a href="/consultas" class="btn btn-info btn-lg">📋 Consultas</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
